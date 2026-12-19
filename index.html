@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5f0" />
+    <title>Карточки слов — библиотека и повторение</title>
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>window.__WORD_CARDS_MANUAL_START__ = true;</script>
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="auth-ui.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">WC</div>
+        <div>
+          <h1>Карточки слов</h1>
+          <p>Библиотека папок и повторение в одном цикле</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div id="userBadge" class="user-badge" hidden>
+          <span class="user-badge-label">Вы вошли как</span>
+          <strong id="currentUserName" class="user-badge-name"></strong>
+        </div>
+        <button id="logoutBtn" class="btn btn-outline-secondary ghost" type="button" hidden>Выйти</button>
+        <button id="exportBtn" class="btn btn-outline-secondary ghost" type="button" hidden>Экспорт</button>
+        <label id="importLabel" class="btn btn-outline-secondary ghost file-label" hidden>
+          Импорт
+          <input id="importInput" type="file" accept="application/json,.json" hidden />
+        </label>
+      </div>
+    </header>
+
+    <section id="authView" class="auth-view" aria-label="Вход в приложение">
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <span class="eyebrow">Учебное приложение</span>
+          <h2 id="authTitle">Вход в библиотеку</h2>
+          <p id="authSubtitle" class="auth-subtitle">Войдите, чтобы открыть свои папки, карточки и прогресс тренировки.</p>
+        </div>
+
+        <div id="authTabs" class="auth-tabs" role="tablist" aria-label="Выбор формы">
+          <button id="authTabLogin" class="btn btn-secondary auth-tab active" type="button" data-auth-tab="login" aria-selected="true">Вход</button>
+          <button id="authTabRegister" class="btn btn-outline-secondary auth-tab" type="button" data-auth-tab="register" aria-selected="false">Регистрация</button>
+        </div>
+
+        <div id="authMessage" class="alert alert-warning auth-message" role="status" aria-live="polite" hidden></div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="field">
+            <label class="form-label" for="loginUsername">Логин</label>
+            <input id="loginUsername" class="form-control" name="login" type="text" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label class="form-label" for="loginPassword">Пароль</label>
+            <input id="loginPassword" class="form-control" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <button id="loginSubmitBtn" class="btn btn-primary auth-submit" type="submit">Войти</button>
+        </form>
+
+        <form id="registerForm" class="auth-form" novalidate hidden>
+          <div class="field">
+            <label class="form-label" for="registerUsername">Логин</label>
+            <input id="registerUsername" class="form-control" name="login" type="text" autocomplete="username" required />
+            <div class="auth-hint">Минимум 3 символа. Логин не чувствителен к регистру.</div>
+          </div>
+          <div class="field">
+            <label class="form-label" for="registerDisplayName">Имя в приложении</label>
+            <input id="registerDisplayName" class="form-control" name="displayName" type="text" autocomplete="nickname" placeholder="Например, Marta" />
+          </div>
+          <div class="field">
+            <label class="form-label" for="registerPassword">Пароль</label>
+            <input id="registerPassword" class="form-control" name="password" type="password" autocomplete="new-password" required />
+            <div class="auth-hint">Минимум 6 символов. Пароль хранится локально в виде PBKDF2-хеша.</div>
+          </div>
+          <div class="field">
+            <label class="form-label" for="registerPasswordConfirm">Повторите пароль</label>
+            <input id="registerPasswordConfirm" class="form-control" name="passwordConfirm" type="password" autocomplete="new-password" required />
+          </div>
+          <button id="registerSubmitBtn" class="btn btn-primary auth-submit" type="submit">Создать аккаунт</button>
+        </form>
+
+        <form id="recoveryForm" class="auth-form" novalidate hidden>
+          <div class="field">
+            <label class="form-label" for="recoveryPassword">Пароль</label>
+            <input id="recoveryPassword" class="form-control" name="password" type="password" autocomplete="current-password" required />
+            <div id="recoveryHint" class="auth-hint">Введите пароль, чтобы завершить незавершённую регистрацию.</div>
+          </div>
+          <div class="auth-actions-row">
+            <button id="recoverySubmitBtn" class="btn btn-primary auth-submit" type="submit">Продолжить</button>
+            <button id="recoveryBackBtn" class="btn btn-outline-secondary ghost" type="button">Ко входу</button>
+          </div>
+        </form>
+
+        <p class="auth-note">Данные хранятся локально в этом браузере. Это учебный прототип без сервера.</p>
+      </div>
+    </section>
+
+    <div class="app-shell" id="appShell" hidden>
+      <aside class="sidebar" aria-label="Библиотека карточек">
+        <div class="sidebar-head">
+          <div>
+            <span class="eyebrow">Моя библиотека</span>
+            <h2>Папки</h2>
+          </div>
+          <button id="addFolderBtn" class="btn btn-primary icon-btn primary-icon" type="button" title="Добавить папку" aria-label="Добавить папку">+</button>
+        </div>
+        <nav id="tree" class="tree" aria-label="Дерево папок"></nav>
+        <div class="sidebar-foot">
+          <div id="libraryStats" class="library-stats"></div>
+          <button id="resetDemoBtn" class="btn btn-link btn-sm link-btn" type="button">Загрузить пример</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section id="libraryView" class="view" aria-label="Библиотека"></section>
+        <section id="studyView" class="view" aria-label="Повторение" hidden></section>
+      </main>
+    </div>
+
+    <div id="modalRoot"></div>
+    <div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="toast-body"></div>
+      </div>
+    </div>
+  </body>
+</html>
