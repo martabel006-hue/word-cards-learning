@@ -79,6 +79,7 @@ Automated browser tests are implemented using Playwright.
 The tests cover:
 - User registration and session persistence after page reload.
 - Validation of password confirmation during registration.
+  - Creation of a flashcard and persistence of card data after page reload.
 
 To run the tests locally:
 
