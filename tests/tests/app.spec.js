@@ -53,8 +53,8 @@ test('создание карточки и сохранение данных п�
   await page.locator('#appModal input[name="name"]').fill('Test folder');
   await page.locator('#appModal button[type="submit"]').click();
 
-  await page.locator('#libraryView [data-action="add-card"]').click();
-
+  await page.getByRole('button', { name: 'Добавить карточку' }).click();
+  
   await page.locator('#appModal input[name="front"]').fill('Apple');
   await page.locator('#appModal input[name="back"]').fill('Яблоко');
   await page.locator('#appModal button[type="submit"]').click();
