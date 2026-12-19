@@ -63,3 +63,44 @@ python3 -m http.server 8000
 - `PRD.md` — требования и границы продукта.
 - `DESIGN.md` — описание фактического дизайна.
 - `DATA_STRUCTURE.md` — описание структуры данных и ключей `localStorage`.
+## Publication
+
+The application is published using GitHub Pages and is available at:
+
+https://martabel006-hue.github.io/word-cards-learning/
+
+Source code:
+https://github.com/martabel006-hue/word-cards-learning
+
+## Automated Testing
+
+Automated browser tests are implemented using Playwright.
+
+The tests cover:
+- User registration and session persistence after page reload.
+- Validation of password confirmation during registration.
+
+To run the tests locally:
+
+1. Install Node.js.
+2. Install project dependencies:
+
+   npm install
+
+3. Install Playwright Chromium:
+
+   npx playwright install chromium
+
+4. Run the tests:
+
+   npm test
+
+## Continuous Integration and Deployment
+
+GitHub Actions automatically runs the Playwright tests when changes are pushed to the main branch or a pull request is created.
+
+If the tests pass after a push to main, the application is automatically deployed to GitHub Pages.
+
+## Limitations
+
+This is an educational prototype. User accounts and application data are stored locally in the browser using localStorage. Authentication is not provided by a backend server, so the application should not be used to store sensitive information.
